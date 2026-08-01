@@ -17,6 +17,7 @@ The player does not start automatically. Open the interface when you want to lis
 - Saves volume, playback mode, and playlists immediately to JSON.
 - Remains usable through commands when EnchantedUI and Mod Menu are absent.
 - Suppresses the now-playing toast while the player screen is open.
+- Provides an in-game copyright and license viewer with project, third-party, and contribution notices.
 
 ## Requirements
 

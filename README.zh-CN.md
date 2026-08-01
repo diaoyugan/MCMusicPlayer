@@ -17,6 +17,7 @@ Music Player 是一个纯客户端 Fabric Mod，可将 Minecraft 原版音乐、
 - 音量、播放模式和用户歌单修改后立即保存到 JSON。
 - 未安装 EnchantedUI 和 Mod Menu 时仍可通过命令完整控制播放。
 - 播放器界面打开时不弹出“正在播放”Toast。
+- 提供游戏内版权与授权查看器，展示项目、第三方组件和贡献授权声明。
 
 ## 运行要求
 

@@ -4,6 +4,9 @@
  */
 package top.diaoyugan.music_player.client.ui;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import top.diaoyugan.enchanted_ui.api.client.gui.music.UIMusicPlayerScreen;
@@ -28,6 +31,19 @@ public final class MusicPlayerScreen extends UIMusicPlayerScreen implements Musi
                 uiModel
         );
         this.uiModel = uiModel;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        Button legal = Button.builder(Component.literal("©"), ignored ->
+                        Minecraft.getInstance().setScreenAndShow(new MusicPlayerLegalScreen(this)))
+                .bounds(width - 32, 8, 24, 20)
+                .build();
+        legal.setTooltip(Tooltip.create(Component.translatableWithFallback(
+                "music_player.legal.open", "Copyright & licenses"
+        )));
+        add(legal);
     }
 
     @Override
