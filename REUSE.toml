@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    "README.md",
+    "README.zh-CN.md",
+    "COPYRIGHT.md",
+    "CONTRIBUTING.md",
+    "THIRD_PARTY_NOTICES.txt",
+    "REUSE.toml",
+    "docs/**",
+    "build.gradle",
+    "settings.gradle",
+    "gradle.properties",
+    "src/main/resources/**"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 diaoyugan (钓鱼竿呀)"
+SPDX-License-Identifier = "GPL-3.0-or-later"

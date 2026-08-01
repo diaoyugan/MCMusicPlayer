@@ -1,0 +1,40 @@
+Third-party software notices
+============================
+
+This distribution contains or embeds the components listed below. Their
+copyrights remain with their respective authors. Nothing in Music Player's
+GPL-3.0-or-later license replaces or removes these third-party terms.
+
+Embedded audio libraries
+------------------------
+
+* MP3SPI 1.9.5.4 — GNU Lesser General Public License v2.1
+  Project: https://www.javazoom.net/mp3spi/mp3spi.html
+  Artifact: com.googlecode.soundlibs:mp3spi:1.9.5.4
+
+* JLayer 1.0.1.4 — GNU Lesser General Public License v2.1
+  Project: https://www.javazoom.net/javalayer/javalayer.html
+  Artifact: com.googlecode.soundlibs:jlayer:1.0.1.4
+
+* Tritonus Share 0.3.7.4 — GNU Lesser General Public License v2.1
+  Project: http://www.tritonus.org/
+  Artifact: com.googlecode.soundlibs:tritonus-share:0.3.7.4
+
+* jFLAC Codec 1.5.2 — GNU Lesser General Public License v2.1
+  Source: https://github.com/nguillaumin/jflac
+  Artifact: org.jflac:jflac-codec:1.5.2
+
+* Jaudiotagger 3.0.1 — GNU Lesser General Public License v2.1 or later
+  Project: https://www.jthink.net/jaudiotagger/
+  Source: https://github.com/ijabz/jaudiotagger/tree/v3.0.1
+  Artifact: net.jthink:jaudiotagger:3.0.1
+
+Canonical LGPL v2.1 license text:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+Runtime-provided software
+-------------------------
+
+Minecraft, Fabric Loader, Fabric API, LWJGL/SDL, EnchantedUI, and Mod Menu are
+runtime or optional dependencies and are not relicensed by this project. Refer
+to each upstream distribution for its copyright and license terms.

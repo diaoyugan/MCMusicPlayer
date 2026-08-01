@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "music_player",
+  "version": "${version}",
+  "name": "Music Player",
+  "description": "A data-driven Minecraft music library and independent SDL audio player.",
+  "authors": ["钓鱼竿呀"],
+  "contact": {},
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/music_player/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "top.diaoyugan.music_player.client.MusicPlayerClient"
+    ],
+    "modmenu": [
+      "top.diaoyugan.music_player.client.integration.MusicPlayerModMenu"
+    ],
+    "main": [
+      "top.diaoyugan.music_player.MusicPlayerMod"
+    ]
+  },
+  "mixins": [
+    "music_player.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_dependency}"
+  },
+  "suggests": {
+    "enchanted_ui": ">=0.4.1-dev",
+    "modmenu": ">=21.0.0-alpha.1"
+  }
+}
