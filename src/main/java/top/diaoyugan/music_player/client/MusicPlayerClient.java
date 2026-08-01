@@ -7,12 +7,13 @@ package top.diaoyugan.music_player.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.fabricmc.loader.api.FabricLoader;
+import org.jspecify.annotations.NonNull;
 import top.diaoyugan.music_player.client.audio.SdlMusicPlayer;
 import top.diaoyugan.music_player.client.command.MusicPlayerCommands;
 import top.diaoyugan.music_player.client.config.MusicPlayerConfig;
@@ -31,19 +32,19 @@ public final class MusicPlayerClient implements ClientModInitializer {
     public static MusicPlayerConfig config() {
         return CONFIG;
     }
-
     @Override
     public void onInitializeClient() {
         MusicPlayerCommands.register(PLAYER, CONFIG);
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
-                new SimpleSynchronousResourceReloadListener() {
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
+                Identifier.fromNamespaceAndPath("music_player", "albums"),
+                new SimpleReloadListener<ResourceManager>() {
                     @Override
-                    public Identifier getFabricId() {
-                        return Identifier.fromNamespaceAndPath("music_player", "albums");
+                    protected @NonNull ResourceManager prepare(@NonNull SharedState state) {
+                        return state.resourceManager();
                     }
 
                     @Override
-                    public void onResourceManagerReload(ResourceManager manager) {
+                    protected void apply(@NonNull ResourceManager manager, @NonNull SharedState state) {
                         PLAYER.refreshPlaylist(manager);
                     }
                 }
