@@ -29,7 +29,7 @@
     "minecraft": "${minecraft_dependency}"
   },
   "suggests": {
-    "enchanted_ui": ">=0.4.1-dev",
-    "modmenu": ">=21.0.0-alpha.1"
+    "enchanted_ui": ">=${eui_version}",
+    "modmenu": ">=22.0.0-rc.2"
   }
 }

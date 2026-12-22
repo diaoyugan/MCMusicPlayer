@@ -352,16 +352,21 @@ public final class MusicPackGeneratorMain {
                 cover art, metadata, names, or other input content. Copyright and
                 redistribution permission remain with their respective owners.
 
-                Before sharing this pack, verify that you have permission to copy
-                and distribute every included work. Generation of this pack is not
-                proof of ownership or authorization.
+                Before sharing, uploading, bundling or delivering this pack through
+                a server, check that you have permission or another lawful basis to
+                copy and distribute its music, recordings, artwork and other material.
+                Free sharing and attribution do not by themselves grant permission.
 
                 Music Player itself is licensed under GPL-3.0-or-later.
 
                 本资源包由 Music Player 根据用户提供的文件自动生成。Music Player
                 不对其中的音乐、封面、元数据、名称或其他输入内容授予任何许可；
-                相关版权及分发权仍归各自权利人所有。分享前请自行确认已获得复制和
-                分发所有内容的授权。成功生成资源包不构成所有权或授权证明。
+                相关版权及分发权仍归各自权利人所有。分享、上传、随整合包发布或由
+                服务器下发前，请确认复制和分发各项内容具有授权或其他合法依据。
+                免费分享或标注来源均不当然构成授权。
+
+                Full statement / 完整声明
+                https://github.com/diaoyugan/MCMusicPlayer/blob/master/DISCLAIMER.md
                 """;
         Files.writeString(root.resolve("MUSIC_PLAYER_NOTICE.txt"), notice, StandardCharsets.UTF_8);
     }

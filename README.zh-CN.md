@@ -28,7 +28,7 @@ Music Player 是一个纯客户端 Fabric Mod，可将 Minecraft 原版音乐、
 
 可选集成：
 
-- EnchantedUI `0.4.1-dev` 或更高版本：现代化播放器界面和歌单编辑器
+- EnchantedUI `0.4.3-dev` 或更高版本：现代化播放器界面和歌单编辑器
 - Mod Menu `21.0.0-alpha.1` 或更高版本：从 Mod 列表进入播放器
 
 只使用命令播放时不需要安装 EnchantedUI 或 Mod Menu。
@@ -130,4 +130,4 @@ java -jar music_player-1.0-SNAPSHOT.jar --no-dialog <音频文件或文件夹...
 
 版权所有 © 2026 diaoyugan（钓鱼竿呀）。项目原创的源代码、文档、翻译和美术资源使用 [GNU General Public License v3.0 或更高版本](LICENSE.txt)许可。授权范围、贡献条款、商标免责声明和生成资源包的权利说明见[版权与授权声明](COPYRIGHT.md)，内置第三方库仍遵循[第三方软件声明](THIRD_PARTY_NOTICES.txt)列出的各自协议。
 
-用户导入的音乐、封面和其他内容不会因为使用 Music Player 而改变授权。将内容写入或分发生成的资源包之前，用户应自行确保拥有相应权利。
+导入或分享音乐、封面及其他第三方素材前，请确认相应用途已获许可或具有其他合法依据。资源包分发、责任限制和版权投诉渠道见[版权声明、使用规范与责任限制](DISCLAIMER.md)。

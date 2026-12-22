@@ -18,19 +18,21 @@ import top.diaoyugan.enchanted_ui.api.client.gui.UIScrollPane;
 import top.diaoyugan.enchanted_ui.api.client.gui.UITabLayout;
 import top.diaoyugan.enchanted_ui.api.client.gui.UITabbedScreen;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /** In-game summary of the notices distributed with the mod JAR. */
 public final class MusicPlayerLegalScreen extends UITabbedScreen implements MusicPlayerScreenMarker {
+    private static final int CONTENT_TOP = 60;
+    private static final int CONTENT_BOTTOM_MARGIN = 38;
 
     public MusicPlayerLegalScreen(@Nullable Screen parent) {
         super(parent, text("music_player.legal.title", "Copyright & licenses"));
         headerTitle(text("music_player.legal.title", "Copyright & licenses"));
         tabLayout(UITabLayout.top());
-        contentViewport(10, 30, 10, 38);
+        contentViewport(10, CONTENT_TOP, 10, CONTENT_BOTTOM_MARGIN);
         tab(0, 0, 20, text("music_player.legal.tab.overview", "Overview"), new LegalPage(overview()));
         tab(0, 0, 20, text("music_player.legal.tab.third_party", "Third-party"), new LegalPage(thirdParty()));
+        tab(0, 0, 20, text("music_player.legal.tab.usage", "Usage"), new LegalPage(usage()));
         tab(0, 0, 20, text("music_player.legal.tab.contributions", "Contributions"), new LegalPage(contributions()));
         bottomBar(UIBottomBar.closeOnly(text("music_player.screen.close", "Close")));
     }
@@ -54,15 +56,28 @@ public final class MusicPlayerLegalScreen extends UITabbedScreen implements Musi
         return List.of(
                 text("music_player.legal.third_party.intro",
                         "Bundled components retain their own copyrights and licenses:"),
-                Component.literal("MP3SPI 1.9.5.4 — LGPL v2.1"),
-                Component.literal("JLayer 1.0.1.4 — LGPL v2.1"),
-                Component.literal("Tritonus Share 0.3.7.4 — LGPL v2.1"),
-                Component.literal("jFLAC Codec 1.5.2 — LGPL v2.1"),
-                Component.literal("Jaudiotagger 3.0.1 — LGPL v2.1 or later"),
+                Component.literal("MP3SPI 1.9.5.4 (JavaZOOM)"),
+                Component.literal("JLayer 1.0.1.4 (JavaZOOM)"),
+                Component.literal("Tritonus Share 0.3.7.4"),
+                Component.literal("jFLAC Codec 1.5.2"),
+                Component.literal("Jaudiotagger 3.0.1"),
                 text("music_player.legal.third_party.runtime",
                         "Minecraft, Fabric, LWJGL/SDL, EnchantedUI, and Mod Menu are runtime or optional dependencies and retain their upstream terms."),
                 text("music_player.legal.third_party.files",
-                        "Complete project notices are distributed in LICENSE.txt, COPYRIGHT.md, THIRD_PARTY_NOTICES.txt, and REUSE.toml inside the Mod JAR.")
+                        "See THIRD_PARTY_NOTICES.txt in the mod JAR for exact source versions and file-level notices. The third-party license texts are in LICENSES/.")
+        );
+    }
+
+    private static List<Component> usage() {
+        return List.of(
+                text("music_player.legal.usage.permissions",
+                        "Check your rights before importing music, recordings, cover art, or other third-party material. Playing a track or generating a resource pack grants no permission to copy or distribute it."),
+                text("music_player.legal.usage.distribution",
+                        "Check the rights to each work and recording before sharing a pack with others or distributing it through a server. Free sharing or crediting the creator does not by itself grant permission."),
+                text("music_player.legal.usage.responsibility",
+                        "Users are responsible under applicable law for the materials they obtain, use, and distribute. The project's software warranty and liability terms are in LICENSE.txt."),
+                text("music_player.legal.usage.statement",
+                        "See DISCLAIMER.md in the mod JAR for the full statement and copyright reporting channels.")
         );
     }
 
@@ -96,12 +111,11 @@ public final class MusicPlayerLegalScreen extends UITabbedScreen implements Musi
         @Override
         public List<AbstractWidget> build(UIBuildContext context) {
             int left = context.viewportLeft();
-            int top = 60;
-            int width = Math.max(80, context.availableWidth());
-            int height = Math.max(44, context.screenHeight() - 100);
-            int contentWidth = Math.max(60, width - 18);
-            int y = top + 4;
-            UIScrollPane pane = new UIScrollPane(left, top, width, height);
+            int width = context.availableWidth();
+            int height = Math.max(20, context.screenHeight() - CONTENT_TOP - CONTENT_BOTTOM_MARGIN);
+            int contentWidth = Math.max(1, width - 18);
+            int y = CONTENT_TOP + 4;
+            UIScrollPane pane = new UIScrollPane(left, CONTENT_TOP, width, height);
             for (Component paragraph : paragraphs) {
                 MultiLineTextWidget widget = new MultiLineTextWidget(paragraph, Minecraft.getInstance().font)
                         .setMaxWidth(contentWidth);
@@ -110,9 +124,7 @@ public final class MusicPlayerLegalScreen extends UITabbedScreen implements Musi
                 pane.add(widget);
                 y += widget.getHeight() + 9;
             }
-            List<AbstractWidget> widgets = new ArrayList<>(1);
-            widgets.add(pane);
-            return widgets;
+            return List.of(pane);
         }
     }
 }

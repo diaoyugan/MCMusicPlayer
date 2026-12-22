@@ -20,6 +20,7 @@ import top.diaoyugan.music_player.client.audio.SdlMusicPlayer;
 import top.diaoyugan.music_player.client.config.MusicPlayerConfig;
 import top.diaoyugan.music_player.client.library.MusicTrack;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -43,7 +44,9 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
     private final UIState<UIPlaybackMode> playbackMode;
     private final UIState<UIMusicSortOption> sort = UIState.of(UIMusicSortOption.DEFAULT);
     private final UIState<Double> progress = UIState.of(0.0D);
+    private final UIState<Duration> duration = UIState.of(Duration.ZERO);
     private final UIState<Double> volume;
+    private String activeUserPlaylistId;
 
     MusicPlayerUiModel(SdlMusicPlayer player, MusicPlayerConfig config) {
         this.player = player;
@@ -55,16 +58,18 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
         visibleTracks = UIState.of(allTracks);
         List<UIMusicPlaylist> builtInPlaylists = builtInPlaylists();
         playlistStore = new MusicPlaylistControllerAdapter(config, allTracks);
-        playlists = playlistStore.playlists().map(userPlaylists -> {
-            List<UIMusicPlaylist> combined = new ArrayList<>(builtInPlaylists.size() + userPlaylists.size());
+        UIBinding<List<UIMusicPlaylist>> userPlaylists = playlistStore.playlists();
+        playlists = userPlaylists.map(values -> {
+            List<UIMusicPlaylist> combined = new ArrayList<>(builtInPlaylists.size() + values.size());
             combined.addAll(builtInPlaylists);
-            combined.addAll(userPlaylists);
+            combined.addAll(values);
             return List.copyOf(combined);
         });
         registrationPaths = UIState.of(buildRegistrationPaths());
         selected = UIState.of(allTracks.isEmpty() ? null : allTracks.getFirst());
         playbackMode = UIState.of(toUiMode(player.playbackMode()));
         volume = UIState.of(player.volumePercent() / 100.0D);
+        userPlaylists.subscribe(this::refreshActivePlaylist);
         tick();
     }
 
@@ -78,6 +83,7 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
     @Override public UIBinding<UIPlaybackMode> playbackMode() { return playbackMode; }
     @Override public UIBinding<UIMusicSortOption> sort() { return sort; }
     @Override public UIBinding<Double> progress() { return progress; }
+    @Override public UIBinding<Duration> duration() { return duration; }
     @Override public UIBinding<Double> volume() { return volume; }
 
     @Override
@@ -92,12 +98,19 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
             return;
         }
         selected.set(track);
+        updatePlaybackQueue(visibleTracks.get());
         player.play(internal);
         tick();
     }
 
     @Override public void previous() { player.previous(); }
-    @Override public void togglePlayback() { player.playFirstOrTogglePause(); }
+    @Override
+    public void togglePlayback() {
+        if (!player.isRunning()) {
+            updatePlaybackQueue(visibleTracks.get());
+        }
+        player.playFirstOrTogglePause();
+    }
     @Override public void next() { player.next(); }
     @Override public void seek(double value) { player.seek(value); }
 
@@ -129,6 +142,7 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
     @Override
     public void selectRegistrationPath(UIMusicRegistrationPath path) {
         if (path != null) {
+            activeUserPlaylistId = null;
             applyFilter(allTracks.stream().filter(path.includes()).toList());
         }
     }
@@ -136,7 +150,24 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
     @Override
     public void selectPlaylist(UIMusicPlaylist playlist) {
         if (playlist != null) {
+            activeUserPlaylistId = playlist.userCreated() ? playlist.id() : null;
             applyFilter(allTracks.stream().filter(playlist.includes()).toList());
+        }
+    }
+
+    private void refreshActivePlaylist(List<UIMusicPlaylist> userPlaylists) {
+        if (activeUserPlaylistId == null) {
+            return;
+        }
+        UIMusicPlaylist playlist = userPlaylists.stream()
+                .filter(value -> value.id().equals(activeUserPlaylistId)).findFirst().orElse(null);
+        if (playlist == null) {
+            activeUserPlaylistId = null;
+        }
+        List<UIMusicTrack> filtered = playlist == null
+                ? allTracks : allTracks.stream().filter(playlist.includes()).toList();
+        if (!filtered.equals(visibleTracks.get())) {
+            applyFilter(filtered);
         }
     }
 
@@ -152,6 +183,7 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
         if (Math.abs(progress.get() - newProgress) > 0.0005D) {
             progress.set(newProgress);
         }
+        setIfChanged(duration, player.duration());
     }
 
     private List<UIMusicPlaylist> builtInPlaylists() {
@@ -246,8 +278,8 @@ final class MusicPlayerUiModel implements UIMusicPlayerModel {
     private void applyFilter(List<UIMusicTrack> filtered) {
         visibleTracks.set(filtered);
         updatePlaybackQueue(filtered);
-        if (!filtered.isEmpty() && !filtered.contains(selected.get())) {
-            selected.set(filtered.getFirst());
+        if (filtered.isEmpty() || !filtered.contains(selected.get())) {
+            selected.set(filtered.isEmpty() ? null : filtered.getFirst());
         }
     }
 

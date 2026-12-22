@@ -5,6 +5,7 @@ path = [
     "README.md",
     "README.zh-CN.md",
     "COPYRIGHT.md",
+    "DISCLAIMER.md",
     "CONTRIBUTING.md",
     "THIRD_PARTY_NOTICES.txt",
     "REUSE.toml",

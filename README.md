@@ -28,7 +28,7 @@ The player does not start automatically. Open the interface when you want to lis
 
 Optional integrations:
 
-- EnchantedUI `0.4.1-dev` or newer: modern player screen and playlist editor
+- EnchantedUI `0.4.3-dev` or newer: modern player screen and playlist editor
 - Mod Menu `21.0.0-alpha.1` or newer: entry point from the mod list
 
 EnchantedUI and Mod Menu are not required for command-based playback.
@@ -130,4 +130,4 @@ The remapped mod JAR is written to `build/libs/`.
 
 Copyright © 2026 diaoyugan (钓鱼竿呀). Project-authored source code, documentation, translations, and original assets are licensed under the [GNU General Public License v3.0 or later](LICENSE.txt). See [Copyright and licensing](COPYRIGHT.md) for the exact scope, contribution terms, trademark disclaimer, and treatment of generated packs. Bundled libraries remain under their own licenses as listed in [Third-party notices](THIRD_PARTY_NOTICES.txt).
 
-Music, cover art, and other content imported by users are not relicensed by Music Player. You are responsible for having permission to copy or distribute content placed in a generated resource pack.
+Before importing or sharing music, cover art, or other third-party material, check that your intended use is permitted. See the [copyright, acceptable use, and liability statement](DISCLAIMER.md#copyright-acceptable-use-and-limitation-of-liability) for resource-pack distribution and copyright reporting.

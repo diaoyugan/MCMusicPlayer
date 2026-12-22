@@ -11,7 +11,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureContents;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -170,11 +171,15 @@ public final class MusicAlbumLoader {
                 "music_player",
                 "external_covers/" + Integer.toUnsignedString(cover.toString().hashCode(), 16)
         );
-        try (InputStream input = Files.newInputStream(cover)) {
-            NativeImage image = NativeImage.read(input);
-            DynamicTexture texture = new DynamicTexture(() -> "Music player cover " + cover, image);
-            minecraft.getTextureManager().register(textureId, texture);
-            externalTextures.add(textureId);
+        if (externalTextures.add(textureId)) {
+            minecraft.getTextureManager().registerProvider(textureId, new TextureProvider2d() {
+                @Override
+                public TextureContents prepareState(ResourceManager resources, Identifier id) throws IOException {
+                    try (InputStream input = Files.newInputStream(cover)) {
+                        return new TextureContents(NativeImage.read(input), null);
+                    }
+                }
+            });
         }
         return textureId;
     }

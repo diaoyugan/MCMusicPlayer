@@ -1,40 +1,78 @@
 Third-party software notices
 ============================
 
-This distribution contains or embeds the components listed below. Their
-copyrights remain with their respective authors. Nothing in Music Player's
-GPL-3.0-or-later license replaces or removes these third-party terms.
+This notice identifies the third-party software shipped with MCMusicPlayer
+(Music Player). Copyright remains with the respective rightsholders. The
+project's GPL-3.0-or-later license applies within its own scope. See each
+upstream source archive for file-level notices and contributors.
 
-Embedded audio libraries
+本文件列出 MCMusicPlayer 随附的第三方软件及对应版本的源码。第三方组件
+的版权归各自权利人，具体文件的版权和授权以其源码声明为准。下列许可证
+原文随 JAR 一并分发。用户音乐和资源包的使用说明见 DISCLAIMER.md。
+
+Libraries packaged as nested JARs
+---------------------------------
+
+* MP3SPI 1.9.5.4 (JavaZOOM, packaged by Soundlibs)
+  Soundlibs lists LGPL 2.1. Source headers grant GNU Library GPL 2.0 or later.
+  Artifact: com.googlecode.soundlibs:mp3spi:1.9.5.4
+  Source: https://repo.maven.apache.org/maven2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4-sources.jar
+
+* JLayer 1.0.1.4 (JavaZOOM and contributors, packaged by Soundlibs)
+  Soundlibs lists LGPL 2.1. Source headers grant GNU Library GPL 2.0 or later.
+  The huffcodetab.java header also retains a 1991 MPEG/audio software
+  simulation group notice restricting public distribution pending committee
+  approval. The source archive does not establish whether approval was granted.
+  Artifact: com.googlecode.soundlibs:jlayer:1.0.1.4
+  Source: https://repo.maven.apache.org/maven2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4-sources.jar
+
+* Tritonus Share 0.3.7.4 (Matthias Pfisterer, Florian Bomers, and contributors)
+  Soundlibs lists LGPL 2.1. Source headers grant GNU Library GPL 2.0 or later.
+  FloatInputStream.java and FloatSampleInput.java carry a BSD 2-Clause notice
+  from Florian Bomers (copyright 2006), reproduced under LICENSES/.
+  Artifact: com.googlecode.soundlibs:tritonus-share:0.3.7.4
+  Source: https://repo.maven.apache.org/maven2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4-sources.jar
+
+* jFLAC Codec 1.5.2 (the jFLAC Project and contributors)
+  The published project metadata lists LGPL 2.1. FlacAudioFileReader.java
+  carries an Apache License 2.0 notice (copyright 2011 The jFLAC Project).
+  Picture.java retains a libFLAC notice (copyright 2001–2003 Josh Coalson)
+  under GNU Library GPL 2.0 or later.
+  Artifact: org.jflac:jflac-codec:1.5.2
+  Source: https://repo.maven.apache.org/maven2/org/jflac/jflac-codec/1.5.2/jflac-codec-1.5.2-sources.jar
+
+Library included as classes for the standalone resource-pack generator
+---------------------------------------------------------------------
+
+* Jaudiotagger 3.0.1 (Paul Taylor and contributors, with MusicTag and
+  Entagged contributions credited in the sources to authors including
+  Eric Farng, Raphaël Slinckx, and Christian Laireiter)
+  The published project metadata lists LGPL, and applicable source headers
+  specify LGPL 2.1 or later. Some org.jaudiotagger.utils.tree files also carry
+  separate 2006 Oracle and/or affiliates notices marked proprietary and
+  confidential. The artifact-level LGPL declaration does not establish
+  redistribution permission for those files.
+  Artifact: net.jthink:jaudiotagger:3.0.1
+  Source: https://repo.maven.apache.org/maven2/net/jthink/jaudiotagger/3.0.1/jaudiotagger-3.0.1-sources.jar
+
+License texts / 许可证原文
 ------------------------
 
-* MP3SPI 1.9.5.4 — GNU Lesser General Public License v2.1
-  Project: https://www.javazoom.net/mp3spi/mp3spi.html
-  Artifact: com.googlecode.soundlibs:mp3spi:1.9.5.4
-
-* JLayer 1.0.1.4 — GNU Lesser General Public License v2.1
-  Project: https://www.javazoom.net/javalayer/javalayer.html
-  Artifact: com.googlecode.soundlibs:jlayer:1.0.1.4
-
-* Tritonus Share 0.3.7.4 — GNU Lesser General Public License v2.1
-  Project: http://www.tritonus.org/
-  Artifact: com.googlecode.soundlibs:tritonus-share:0.3.7.4
-
-* jFLAC Codec 1.5.2 — GNU Lesser General Public License v2.1
-  Source: https://github.com/nguillaumin/jflac
-  Artifact: org.jflac:jflac-codec:1.5.2
-
-* Jaudiotagger 3.0.1 — GNU Lesser General Public License v2.1 or later
-  Project: https://www.jthink.net/jaudiotagger/
-  Source: https://github.com/ijabz/jaudiotagger/tree/v3.0.1
-  Artifact: net.jthink:jaudiotagger:3.0.1
-
-Canonical LGPL v2.1 license text:
-https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+* GNU Library General Public License v2.0 — LICENSES/LGPL-2.0-or-later.txt
+* GNU Lesser General Public License v2.1 — LICENSES/LGPL-2.1-or-later.txt
+* Apache License 2.0 — LICENSES/Apache-2.0.txt
+* Tritonus Share BSD 2-Clause notice — LICENSES/Tritonus-Share-BSD-2-Clause.txt
 
 Runtime-provided software
 -------------------------
 
-Minecraft, Fabric Loader, Fabric API, LWJGL/SDL, EnchantedUI, and Mod Menu are
-runtime or optional dependencies and are not relicensed by this project. Refer
-to each upstream distribution for its copyright and license terms.
+The following are provided by the game, loader, or installed mods. Their own
+distributions provide the applicable copyright and license terms.
+
+* Minecraft — https://www.minecraft.net/en-us/eula
+* Fabric Loader — https://github.com/FabricMC/fabric-loader
+* Fabric API — https://github.com/FabricMC/fabric
+* LWJGL — https://www.lwjgl.org/license
+* SDL — https://github.com/libsdl-org/SDL
+* Enchanted UI — https://github.com/diaoyugan/EnchantedUI
+* Mod Menu — https://github.com/TerraformersMC/ModMenu

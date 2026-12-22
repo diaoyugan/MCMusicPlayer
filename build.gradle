@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -34,10 +34,10 @@ dependencies {
     compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
     runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    compileOnly("EnchantedUI:enchanted_ui-fabric-26.3-snapshot-6:0.4.1-dev") {
+    compileOnly("EnchantedUI:enchanted_ui-fabric-${project.minecraft_version}:${project.eui_version}") {
         exclude group: "com.terraformersmc", module: "modmenu"
     }
-    runtimeOnly("EnchantedUI:enchanted_ui-fabric-26.3-snapshot-6:0.4.1-dev") {
+    runtimeOnly("EnchantedUI:enchanted_ui-fabric-${project.minecraft_version}:${project.eui_version}") {
         exclude group: "com.terraformersmc", module: "modmenu"
     }
     include implementation("com.googlecode.soundlibs:mp3spi:1.9.5.4")
@@ -55,13 +55,15 @@ processResources {
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "minecraft_dependency", project.minecraft_dependency
     inputs.property "loader_version", project.loader_version
+    inputs.property "eui_version", project.eui_version
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
                 "minecraft_version": project.minecraft_version,
                 "minecraft_dependency": project.minecraft_dependency,
-                "loader_version": project.loader_version
+                "loader_version": project.loader_version,
+                "eui_version": project.eui_version
     }
 }
 
@@ -89,12 +91,10 @@ java {
 }
 
 jar {
-    from("LICENSE.txt") {
-        rename { "${it}_${project.archives_base_name}" }
+    from("LICENSE.txt", "THIRD_PARTY_NOTICES.txt", "COPYRIGHT.md", "DISCLAIMER.md", "CONTRIBUTING.md", "REUSE.toml")
+    from("LICENSES") {
+        into "LICENSES"
     }
-    from("THIRD_PARTY_NOTICES.txt")
-    from("COPYRIGHT.md")
-    from("REUSE.toml")
     from({ configurations.standaloneLibrary.collect { zipTree(it) } }) {
         exclude "META-INF/MANIFEST.MF", "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA"
     }

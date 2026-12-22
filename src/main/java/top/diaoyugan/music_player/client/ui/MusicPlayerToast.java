@@ -6,11 +6,12 @@ package top.diaoyugan.music_player.client.ui;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 public final class MusicPlayerToast implements Toast {
 
@@ -35,8 +36,8 @@ public final class MusicPlayerToast implements Toast {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, Font font, long timeVisible) {
         int width = width(font);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, 0, 0, width, HEIGHT);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MUSIC_NOTES, 7, 7, 16, 16, 0xFFFFFFFF);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, 0, 0, width, HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, MUSIC_NOTES, 7, 7, 16, 16, 0xFFFFFFFF);
         graphics.text(font, songName, 30, 11, 0xFFE0E0E0);
     }
 
@@ -55,7 +56,7 @@ public final class MusicPlayerToast implements Toast {
     }
 
     @Override
-    public Visibility getWantedVisibility() {
+    public @NonNull Visibility getWantedVisibility() {
         return visibility;
     }
 }

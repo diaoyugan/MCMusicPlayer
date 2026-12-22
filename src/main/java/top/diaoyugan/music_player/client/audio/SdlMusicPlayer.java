@@ -23,6 +23,7 @@ import java.io.InputStream;
 import java.io.InterruptedIOException;
 import java.nio.ByteBuffer;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -63,6 +64,7 @@ public final class SdlMusicPlayer implements AutoCloseable {
     private volatile long decodedFrames;
     private volatile long audibleFrames;
     private volatile long totalFrames;
+    private volatile float sampleRate;
     private volatile int bytesPerFrame;
     private volatile PlaybackMode playbackMode;
     private volatile MusicTrack activeTrack;
@@ -198,6 +200,15 @@ public final class SdlMusicPlayer implements AutoCloseable {
             return 0.0D;
         }
         return Math.max(0.0D, Math.min(1.0D, audibleFrames / (double) total));
+    }
+
+    public Duration duration() {
+        long frames = totalFrames;
+        float rate = sampleRate;
+        if (!running || frames <= 0L || rate <= 0.0F) {
+            return Duration.ZERO;
+        }
+        return Duration.ofMillis(Math.max(0L, Math.round(frames * 1_000.0D / rate)));
     }
 
     public synchronized void seek(double progress) {
@@ -445,6 +456,7 @@ public final class SdlMusicPlayer implements AutoCloseable {
                 encoded, track.fileName(), knownDuration, this::cancelRequested
         )) {
             AudioFormat format = decoder.format();
+            sampleRate = format.getSampleRate();
             bytesPerFrame = Math.max(1, format.getFrameSize());
             totalFrames = decoder.totalFrames();
             if (totalFrames > 0L) {
@@ -615,6 +627,7 @@ public final class SdlMusicPlayer implements AutoCloseable {
             decodedFrames = 0L;
             audibleFrames = 0L;
             totalFrames = 0L;
+            sampleRate = 0.0F;
             thread = playbackThread;
         }
         if (thread != null) {

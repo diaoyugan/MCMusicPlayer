@@ -12,6 +12,8 @@ Third-party libraries bundled with Music Player retain their own copyrights and 
 
 Audio, cover art, metadata, and other content supplied by users or third-party resource packs are not relicensed by Music Player. Running the resource-pack generator does not grant permission to copy, modify, or distribute its input content. The generated `MUSIC_PLAYER_NOTICE.txt` records this boundary in every generated pack.
 
+See the [copyright, acceptable use, and liability statement](DISCLAIMER.md#copyright-acceptable-use-and-limitation-of-liability) for guidance on music use, resource-pack distribution, and copyright complaints.
+
 Contributors retain copyright in their contributions unless separately assigned. By intentionally submitting a contribution for inclusion, a contributor agrees to license that contribution under `GPL-3.0-or-later` and represents that they have the right to do so. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Minecraft is a trademark of Microsoft Corporation. This project is not affiliated with, sponsored by, or approved by Microsoft or Mojang Studios. Other names and marks belong to their respective owners.
@@ -29,6 +31,8 @@ GPL 允许使用、修改、再分发和商业分发，但必须遵守协议条�
 Music Player 内置的第三方库仍归各自权利人所有，并遵循各自协议，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。运行时依赖以及从用户 Minecraft 安装中读取的内容不属于本项目主张版权的范围。
 
 用户或第三方资源包提供的音乐、封面、元数据和其他内容不会被 Music Player 重新授权。运行资源包生成器不代表获得复制、修改或分发输入内容的许可。每个自动生成的资源包都会附带 `MUSIC_PLAYER_NOTICE.txt` 说明这一权利边界。
+
+有关音乐使用、资源包分发、责任限制和版权投诉渠道，见[版权声明、使用规范与责任限制](DISCLAIMER.md)。
 
 除非另有书面转让，贡献者保留其贡献部分的版权。贡献者主动提交内容供项目合并，即表示同意以 `GPL-3.0-or-later` 授权该贡献，并确认自己有权这样做。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
